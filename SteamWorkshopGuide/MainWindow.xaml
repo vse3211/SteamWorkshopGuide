@@ -1,0 +1,23 @@
+﻿<Window x:Class="SteamWorkshopGuide.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SteamWorkshopGuide"
+        mc:Ignorable="d"
+        Activated="Window_Activated"
+        Title="Steam Workshop Guide" Height="200" Width="800" ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <TextBox Grid.Row="0" Text="{Binding Link, UpdateSourceTrigger=PropertyChanged}"></TextBox>
+        <TextBlock Grid.Row="1">Copy steam link and return to this app or copy any link and paste to this app. CHECK ALL LINKS BEFORE OPEN!</TextBlock>
+        <Button Grid.Row="1" Click="OpenInSteam" Visibility="{Binding ButtonVisibility}">
+            <TextBlock Text="{Binding Link, StringFormat='Open {0} in Steam client'}" 
+                               TextWrapping="Wrap" 
+                               TextAlignment="Center"/>
+        </Button>
+    </Grid>
+</Window>
