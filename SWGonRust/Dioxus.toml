@@ -1,0 +1,32 @@
+[application]
+
+[web.app]
+
+# HTML title tag content
+title = "Steam Workshop Guide"
+
+# include `assets` in web platform
+[web.resource]
+
+# Additional CSS style files
+style = []
+
+# Additional JavaScript files
+script = []
+
+[web.resource.dev]
+
+# Javascript code file
+# serve: [dev-server] only
+script = []
+
+[bundle]
+identifier = "kz.londev.SWGonRust"
+publisher = "Londonist Development"
+icon = ["assets/logo.png", "assets/favicon.ico"]
+
+[bundle.windows]
+icon_path = "assets/favicon.ico"
+
+[bundle.windows.nsis]
+installer_icon = "assets/favicon.ico"
