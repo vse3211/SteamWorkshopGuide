@@ -142,7 +142,7 @@ pub fn Hero() -> Element {
                     }
                     div {
                         class: "border border-t-0 border-red-400 rounded-b bg-red-100 px-4 py-3 text-red-700",
-                        "Unknown links must be dangerous! You can lose your account if you open unknown links in steam!"
+                        "Unknown links must be dangerous! You can lose your account if you open unknown links in Steam!"
                     }
                 }
                 code {
@@ -158,7 +158,7 @@ pub fn Hero() -> Element {
                             eprintln!("{error}");
                         }
                     },
-                    "Open in steam"
+                    "Open in Steam"
                 }
             }
             else {
@@ -167,11 +167,11 @@ pub fn Hero() -> Element {
                     role: "alert",
                     p {
                         class: "font-bold",
-                        "No steam link in clipboard"
+                        "No Steam link in clipboard"
                     }
                     p {
                         class: "text-sm",
-                        "Copy a steam link to your clipboard and it will appear here."
+                        "Copy a Steam link to your clipboard and it will appear here."
                     }
                 }
             }
