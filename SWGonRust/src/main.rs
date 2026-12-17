@@ -132,6 +132,7 @@ pub fn Hero() -> Element {
 
     if steam_url.is_some() {
         dioxus::desktop::window().set_inner_size(dioxus::desktop::LogicalSize::new(500, 335));
+        dioxus::desktop::window().set_focus();
     }
     else {
         dioxus::desktop::window().set_inner_size(dioxus::desktop::LogicalSize::new(500, 125));
