@@ -130,6 +130,13 @@ pub fn Hero() -> Element {
     let link = text();
     let steam_url = steam_openurl(&link);
 
+    if steam_url.is_some() {
+        dioxus::desktop::window().set_inner_size(dioxus::desktop::LogicalSize::new(500, 335));
+    }
+    else {
+        dioxus::desktop::window().set_inner_size(dioxus::desktop::LogicalSize::new(500, 125));
+    }
+
     rsx! {
         div {
             id: "hero",
