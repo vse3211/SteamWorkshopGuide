@@ -99,7 +99,7 @@ pub fn TopBar() -> Element {
                     "Steam Workshop Guide"
                 }
                 button {
-                    class: "bg-transparent hover:bg-blue-700",
+                    class: "bg-transparent hover:bg-yellow-700",
                     style: "width: 46px; border: 0; color: white;",
                     onclick: move |_| {
                         if *LINKS_SAFE.read() {
@@ -115,7 +115,7 @@ pub fn TopBar() -> Element {
                     }
                 }
                 button {
-                    class: "bg-transparent hover:bg-blue-700",
+                    class: "bg-transparent hover:bg-yellow-700",
                     style: "width: 46px; border: 0; color: white;",
                     onclick: move |_| {
                         if *AUTO_FOCUS.read() {
