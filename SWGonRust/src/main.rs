@@ -27,12 +27,16 @@ fn main() {
         .launch(App);
 }
 
+static AUTO_FOCUS: GlobalSignal<bool> = Signal::global(|| true);
+static LINKS_SAFE: GlobalSignal<bool> = Signal::global(|| true);
+
 fn steam_openurl(link: &str) -> Option<String> {
     let url = Url::parse(link.trim()).ok()?;
+
     if !matches!(url.scheme(), "http" | "https") {
         return None;
     }
-    if !matches!(url.domain(), Some("steamcommunity.com")) {
+    if *LINKS_SAFE.read() && !matches!(url.domain(), Some("steamcommunity.com")) {
         return None;
     }
     Some(format!("steam://openurl/{url}"))
@@ -97,6 +101,39 @@ pub fn TopBar() -> Element {
                 button {
                     class: "bg-transparent hover:bg-blue-700",
                     style: "width: 46px; border: 0; color: white;",
+                    onclick: move |_| {
+                        if *LINKS_SAFE.read() {
+                            *LINKS_SAFE.write() = false;
+                        } else {
+                            *LINKS_SAFE.write() = true;
+                        }
+                    },
+                    if *LINKS_SAFE.read() {
+                        "🔒"
+                    } else {
+                        "🔓"
+                    }
+                }
+                button {
+                    class: "bg-transparent hover:bg-blue-700",
+                    style: "width: 46px; border: 0; color: white;",
+                    onclick: move |_| {
+                        if *AUTO_FOCUS.read() {
+                            *AUTO_FOCUS.write() = false;
+                        } else {
+                            *AUTO_FOCUS.write() = true;
+                        }
+                    },
+                    if *AUTO_FOCUS.read() {
+                        "📍"
+                    } else {
+                        "📌"
+                    }
+                }
+
+                button {
+                    class: "bg-transparent hover:bg-blue-700",
+                    style: "width: 46px; border: 0; color: white;",
                     onclick: move |_| dioxus::desktop::window().set_minimized(true),
                     "—"
                 }
@@ -132,7 +169,9 @@ pub fn Hero() -> Element {
 
     if steam_url.is_some() {
         dioxus::desktop::window().set_inner_size(dioxus::desktop::LogicalSize::new(500, 335));
-        dioxus::desktop::window().set_focus();
+        if *AUTO_FOCUS.read() {
+            dioxus::desktop::window().set_focus();
+        }
     }
     else {
         dioxus::desktop::window().set_inner_size(dioxus::desktop::LogicalSize::new(500, 125));
@@ -142,15 +181,30 @@ pub fn Hero() -> Element {
         div {
             id: "hero",
             if steam_url.is_some() {
-                div {
-                    class: "alert",
+                if *LINKS_SAFE.read() {
                     div {
-                        class: "bg-red-500 text-white font-bold rounded-t px-4 py-2",
-                        "Danger"
+                        class: "alert",
+                        div {
+                            class: "bg-green-500 text-white font-bold rounded-t px-4 py-2",
+                            "Safety"
+                        }
+                        div {
+                            class: "border border-t-0 border-green-400 rounded-b bg-green-100 px-4 py-3 text-green-700",
+                            "This link is steamcommunity link. Please be careful when opening unknown links!"
+                        }
                     }
+                }
+                else {
                     div {
-                        class: "border border-t-0 border-red-400 rounded-b bg-red-100 px-4 py-3 text-red-700",
-                        "Unknown links must be dangerous! You can lose your account if you open unknown links in Steam!"
+                        class: "alert",
+                        div {
+                            class: "bg-red-500 text-white font-bold rounded-t px-4 py-2",
+                            "Danger"
+                        }
+                        div {
+                            class: "border border-t-0 border-red-400 rounded-b bg-red-100 px-4 py-3 text-red-700",
+                            "Unknown links must be dangerous! You can lose your account if you open unknown links in Steam!"
+                        }
                     }
                 }
                 code {
