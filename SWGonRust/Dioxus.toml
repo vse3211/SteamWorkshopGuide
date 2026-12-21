@@ -23,7 +23,7 @@ script = []
 [bundle]
 identifier = "kz.londev.SWGonRust"
 publisher = "Londonist Development"
-icon = ["assets/logo.png", "assets/favicon.ico"]
+icon = ["assets/icon.icns", "assets/logo.png", "assets/favicon.ico"]
 
 [bundle.windows]
 icon_path = "assets/favicon.ico"
