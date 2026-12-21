@@ -1,7 +1,6 @@
 use arboard::Clipboard;
 use clipboard_master::{CallbackResult, ClipboardHandler, Master};
 use dioxus::desktop::{Config, WindowBuilder};
-use dioxus::html::title;
 use dioxus::prelude::*;
 use std::io;
 use url::Url;
@@ -104,59 +103,59 @@ pub fn TopBar() -> Element {
     rsx! {
         div {
             style: "display: flex; height: 36px; background: #202020; color: white; user-select: none;",
-                div {
-                    style: "flex: 1; display: flex; align-items: center; padding-left: 12px;",
-                    onmousedown: move |_| dioxus::desktop::window().drag(),
-                    {title()}
-                }
-                button {
-                    class: "bg-transparent hover:bg-yellow-700",
-                    style: "width: 46px; border: 0; color: white;",
-                    onclick: move |_| {
-                        if *LINKS_SAFE.read() {
-                            *LINKS_SAFE.write() = false;
-                        } else {
-                            *LINKS_SAFE.write() = true;
-                        }
-                    },
+            div {
+                style: "flex: 1; display: flex; align-items: center; padding-left: 12px;",
+                onmousedown: move |_| dioxus::desktop::window().drag(),
+                {title()}
+            }
+            button {
+                class: "bg-transparent hover:bg-yellow-700",
+                style: "width: 46px; border: 0; color: white;",
+                onclick: move |_| {
                     if *LINKS_SAFE.read() {
-                        "🔒"
+                        *LINKS_SAFE.write() = false;
                     } else {
-                        "🔓"
+                        *LINKS_SAFE.write() = true;
                     }
-                }
-                button {
-                    class: "bg-transparent hover:bg-yellow-700",
-                    style: "width: 46px; border: 0; color: white;",
-                    onclick: move |_| {
-                        if *AUTO_FOCUS.read() {
-                            *AUTO_FOCUS.write() = false;
-                        } else {
-                            *AUTO_FOCUS.write() = true;
-                        }
-                    },
-                    if *AUTO_FOCUS.read() {
-                        "📍"
-                    } else {
-                        "📌"
-                    }
-                }
-
-                if cfg!(target_os = "windows") {
-                    button {
-                        class: "bg-transparent hover:bg-blue-700",
-                        style: "width: 46px; border: 0; color: white;",
-                        onclick: move |_| dioxus::desktop::window().set_minimized(true),
-                        "—"
-                    }
-                    button {
-                        class: "bg-transparent hover:bg-red-700",
-                        style: "width: 46px; border: 0; color: white;",
-                        onclick: move |_| dioxus::desktop::window().close(),
-                        "✕"
-                    }
+                },
+                if *LINKS_SAFE.read() {
+                    "🔒"
+                } else {
+                    "🔓"
                 }
             }
+            button {
+                class: "bg-transparent hover:bg-yellow-700",
+                style: "width: 46px; border: 0; color: white;",
+                onclick: move |_| {
+                    if *AUTO_FOCUS.read() {
+                        *AUTO_FOCUS.write() = false;
+                    } else {
+                        *AUTO_FOCUS.write() = true;
+                    }
+                },
+                if *AUTO_FOCUS.read() {
+                    "📍"
+                } else {
+                    "📌"
+                }
+            }
+
+            if cfg!(target_os = "windows") {
+                button {
+                    class: "bg-transparent hover:bg-blue-700",
+                    style: "width: 46px; border: 0; color: white;",
+                    onclick: move |_| dioxus::desktop::window().set_minimized(true),
+                    "—"
+                }
+                button {
+                    class: "bg-transparent hover:bg-red-700",
+                    style: "width: 46px; border: 0; color: white;",
+                    onclick: move |_| dioxus::desktop::window().close(),
+                    "✕"
+                }
+            }
+        }
     }
 }
 
