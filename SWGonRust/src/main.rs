@@ -1,7 +1,8 @@
-use dioxus::desktop::{Config, WindowBuilder};
-use dioxus::prelude::*;
 use arboard::Clipboard;
 use clipboard_master::{CallbackResult, ClipboardHandler, Master};
+use dioxus::desktop::{Config, WindowBuilder};
+use dioxus::html::title;
+use dioxus::prelude::*;
 use std::io;
 use url::Url;
 
@@ -14,15 +15,16 @@ fn main() {
 
     dioxus::LaunchBuilder::new()
         .with_cfg(
-            Config::new().with_window(
-                WindowBuilder::new()
-                    .with_title("Steam Workshop Guide")
-                    .with_decorations(!windows)
-                    .with_resizable(false)
-                    .with_maximizable(false)
-                    .with_inner_size(dioxus::desktop::LogicalSize::new(500, 335)),
-            )
-            .with_menu(None),
+            Config::new()
+                .with_window(
+                    WindowBuilder::new()
+                        .with_title("Steam Workshop Guide")
+                        .with_decorations(!windows)
+                        .with_resizable(false)
+                        .with_maximizable(false)
+                        .with_inner_size(dioxus::desktop::LogicalSize::new(500, 335)),
+                )
+                .with_menu(None),
         )
         .launch(App);
 }
@@ -91,13 +93,21 @@ fn App() -> Element {
 
 #[component]
 pub fn TopBar() -> Element {
+    let title = use_signal(|| {
+        if cfg!(target_os = "windows") {
+            "Steam Workshop Guide".to_string()
+        } else {
+            "Settings".to_string()
+        }
+    });
+
     rsx! {
-        if cfg!(target_os = "windows"){
-            div { style: "display: flex; height: 36px; background: #202020; color: white; user-select: none;",
+        div {
+            style: "display: flex; height: 36px; background: #202020; color: white; user-select: none;",
                 div {
                     style: "flex: 1; display: flex; align-items: center; padding-left: 12px;",
                     onmousedown: move |_| dioxus::desktop::window().drag(),
-                    "Steam Workshop Guide"
+                    {title()}
                 }
                 button {
                     class: "bg-transparent hover:bg-yellow-700",
@@ -132,20 +142,21 @@ pub fn TopBar() -> Element {
                     }
                 }
 
-                button {
-                    class: "bg-transparent hover:bg-blue-700",
-                    style: "width: 46px; border: 0; color: white;",
-                    onclick: move |_| dioxus::desktop::window().set_minimized(true),
-                    "—"
-                }
-                button {
-                    class: "bg-transparent hover:bg-red-700",
-                    style: "width: 46px; border: 0; color: white;",
-                    onclick: move |_| dioxus::desktop::window().close(),
-                    "✕"
+                if cfg!(target_os = "windows") {
+                    button {
+                        class: "bg-transparent hover:bg-blue-700",
+                        style: "width: 46px; border: 0; color: white;",
+                        onclick: move |_| dioxus::desktop::window().set_minimized(true),
+                        "—"
+                    }
+                    button {
+                        class: "bg-transparent hover:bg-red-700",
+                        style: "width: 46px; border: 0; color: white;",
+                        onclick: move |_| dioxus::desktop::window().close(),
+                        "✕"
+                    }
                 }
             }
-        }
     }
 }
 
@@ -173,8 +184,7 @@ pub fn Hero() -> Element {
         if *AUTO_FOCUS.read() {
             dioxus::desktop::window().set_focus();
         }
-    }
-    else {
+    } else {
         dioxus::desktop::window().set_inner_size(dioxus::desktop::LogicalSize::new(500, 125));
     }
 
